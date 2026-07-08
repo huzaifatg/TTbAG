@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Instagram, Mail, MessageCircle } from 'lucide-react'
+import { Mail, MessageCircle } from 'lucide-react'
+import { FaInstagram } from 'react-icons/fa'
 import { PageHero } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
 import { ContactForm } from '@/components/contact/contact-form'
@@ -25,7 +26,7 @@ const channels = [
     href: whatsappLink('Hi Timeless Treasures! I found you online and would love to chat.'),
   },
   {
-    icon: Instagram,
+    icon: FaInstagram,
     label: 'Instagram',
     value: `@${INSTAGRAM_HANDLE}`,
     href: instagramLink,
@@ -44,7 +45,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Say hello"
         title="Let's start a conversation"
-        description="Every treasure begins with a message. Reach out however feels easiest, and we'll help you find or create something you'll love."
+        intro="Every treasure begins with a message. Reach out however feels easiest, and we'll help you find or create something you'll love."
       />
 
       <section className="mx-auto grid max-w-6xl gap-12 px-6 pb-20 lg:grid-cols-2 lg:gap-16 lg:pb-28">

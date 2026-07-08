@@ -18,6 +18,20 @@ export function Reveal({ children, className, as, delay = 0 }: RevealProps) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
+
+    // Reveal immediately if the element is already within the viewport on mount
+    // so above-the-fold content never stays hidden waiting for a scroll.
+    const rect = el.getBoundingClientRect()
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setVisible(true)
+      return
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true)
+      return
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -27,7 +41,7 @@ export function Reveal({ children, className, as, delay = 0 }: RevealProps) {
           }
         })
       },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' },
+      { threshold: 0, rootMargin: '0px 0px -80px 0px' },
     )
     observer.observe(el)
     return () => observer.disconnect()
