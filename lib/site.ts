@@ -3,7 +3,7 @@
 
 export const WHATSAPP_NUMBER = '15551234567' // digits only, international format
 export const INSTAGRAM_HANDLE = 'timelesstreasuresbyag'
-export const CONTACT_EMAIL = 'hello@timelesstreasuresbyag.com'
+export const CONTACT_EMAIL = 'timelesstreasuresbyag@gmail.com'
 
 export function whatsappLink(message?: string) {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`
